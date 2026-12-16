@@ -1,0 +1,12 @@
+{
+  "name": "sharpener-nodejs-tasks",
+  "version": "1.0.0",
+  "description": "Node.js assignments for Sharpener",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
