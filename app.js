@@ -1,12 +1,11 @@
 const express = require('express');
-const productRoutes = require('./routes/products');
-const categoryRoutes = require('./routes/categories');
+const bookRoutes = require('./routes/books');
 
 const app = express();
+app.use(express.json());
 
-app.use('/products', productRoutes);
-app.use('/categories', categoryRoutes);
+app.use('/books', bookRoutes);
 
-app.listen(4000, () => {
-  console.log('Server is running on http://localhost:4000');
+app.listen(3000, () => {
+  console.log('Server is running on http://localhost:3000');
 });
