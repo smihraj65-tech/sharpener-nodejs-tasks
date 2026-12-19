@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <title>Add Product</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 <body>
-  <form action="/api/products" method="POST">
+  <form id="productForm">
     <label for="product">Product Name</label>
     <input type="text" id="product" name="productName" required>
     <button type="submit">Add Product</button>
   </form>
+  <script>
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const productName = document.getElementById('product').value;
+      const response = await axios.post('/api/products', { productName });
+      console.log(response.data);
+    });
+  </script>
 </body>
 </html>

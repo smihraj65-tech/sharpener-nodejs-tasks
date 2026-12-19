@@ -5,9 +5,15 @@ const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 
 const app = express();
+app.use(express.json());
 
 app.get('/api/products', (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'products.html'));
+});
+
+app.post('/api/products', (req, res) => {
+  console.log('Product received:', req.body);
+  res.json(req.body);
 });
 
 app.use('/users', userRoutes);
